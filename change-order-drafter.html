@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change-Order Drafter (free) | Nocturnal Workflows</title>
+<meta name="description" content="A free Google Sheets script for handymen and small contractors. Paste in a customer's add-on request, pick items from your own rate sheet, and it drafts a change order as a Google Doc plus a Gmail draft for you to review and send.">
+<style>
+:root{--navy:#0d1b2e;--panel:#13263f;--teal:#2ad19b;--text:#e8eef6;--muted:#aab9cd}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--navy);color:var(--text);line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:40px}header img{width:44px;height:44px;border-radius:10px}header b{font-size:18px}
+header .brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}
+header nav{margin-left:auto}header nav a{color:var(--teal);text-decoration:none}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 12px}h2{font-size:24px;margin:48px 0 12px}
+p.lead{color:var(--muted);font-size:18px;margin:0 0 28px}
+.card{background:var(--panel);border-radius:14px;padding:24px;margin-top:16px}
+.btn{display:inline-block;background:var(--teal);color:var(--navy);font-weight:700;padding:14px 22px;border-radius:10px;border:0;font-size:16px;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.small{font-size:14px;color:var(--muted)}ol li,ul li{margin:6px 0}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid #22385a;font-size:14px;color:var(--muted)}
+a{color:var(--teal)}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<a class="brand" href="index.html"><img src="logo.png" alt="Nocturnal Workflows logo"><b>Nocturnal Workflows</b></a>
+<nav class="small"><a href="index.html#tools">Free tools</a></nav>
+</header>
+
+<h1>Customer added "one more thing"? Draft the change order in a click.</h1>
+<p class="lead">A free script for your Google Sheet. Paste in the customer's request, pick the matching items from your own rate sheet, and it drafts a change order as a Google Doc, plus a Gmail draft asking the customer to approve it in writing. Nothing goes out until you press Send.</p>
+
+<div class="card">
+<p><a class="btn" href="change-order-drafter.zip" download>Download free (zip)</a></p>
+<p class="small">Direct download, no email required.</p>
+</div>
+
+<h2>Who it's for</h2>
+<p>Handymen and small contractors who get add-on requests by text or email in the middle of a job ("while you're here, can you also...") and want the extra scope and price written down before they do the work. If your job software already makes change orders, you probably don't need this.</p>
+
+<h2>What it does</h2>
+<ol>
+<li>You add the job to the Jobs tab: the customer, their email, the original scope and price, the request pasted from their message, and how many extra working days it adds, if you know.</li>
+<li>On the Items tab, you pick the matching items and quantities from your own Rates tab.</li>
+<li>Click <b>Draft change order</b>. The script prices each line from your rates and adds up the change total and the new job total.</li>
+<li>Anything without a matching rate is marked "Price to be confirmed" for you to fill in, and the totals are marked incomplete.</li>
+<li>It saves the change order as a Google Doc in your Drive, with the original scope, the requested change, the line items, the totals, the extra days you entered, an approval block and the line "This is a draft prepared for review. It is not a contract or legal advice."</li>
+<li>It makes a Gmail draft to the customer with the change order attached as a PDF. You read it and press Send yourself.</li>
+<li>When the customer replies in that email thread, the reply check marks the job "Customer replied." You decide whether that's an approval and mark it yourself.</li>
+</ol>
+
+<h2>What you control</h2>
+<ul>
+<li>Every price. Prices come only from your Rates tab, never from the customer's message.</li>
+<li>Every send. The script has no send command. It only makes drafts.</li>
+<li>Test mode, which is on by default and addresses every draft to you until you switch it off.</li>
+<li>The wording of the email, the approval line and the disclaimer, in the Settings tab.</li>
+</ul>
+
+<h2>What it costs to run</h2>
+<p>$0. It runs in your own Google account using Google Sheets, Docs, Drive, Gmail and Apps Script. There's no subscription and no texting.</p>
+
+<h2>Optional AI mode, off by default</h2>
+<p>If you turn it on with your own free Gemini key, Gemini reads the customer's message and suggests line items from your rate list. The script still looks up every price and does the math. On Gemini's free tier, Google may use what you send to improve its products (check Google's current terms). The script removes the customer's name, email and phone number first, and sends only the request, the original scope and your rate item names (never your prices). It can't catch everything, like a street address, a family member's name or a non-US phone number, so don't paste anything you wouldn't want shared. The kit works fully without it.</p>
+
+<h2>Setup, about 10 minutes</h2>
+<p>Make a new Google Sheet, paste the script and the settings file into Apps Script, and click <b>Set up tabs</b>. That adds made-up test data for a pretend business. Draft the test job, check the Doc and your Gmail Drafts, then put in your own business details and rates. The README walks through every step.</p>
+
+<h2>What Google will ask you to allow</h2>
+<p>Google's permission screen says the script can "manage drafts and send emails" and "see, edit, create and delete" your Google Docs, because Google doesn't offer a drafts-only or create-only option. The script only creates drafts and only writes into the Docs it makes. Its Drive access covers only the files it creates, so it can't see the rest of your Drive. It also reads email headers, like who a message is from and which thread it's in, so it can spot customer replies. It doesn't read your message bodies. You'll also see lines for this one spreadsheet, the menu and pop-ups, connecting to an outside service (used only for Gemini when AI mode is on), and running when you're not there (only for the optional daily reply check). The README explains every permission line by line.</p>
+
+<h2>How to tell it worked</h2>
+<p>Draft the test job. The row changes to Drafted with a link to the Doc, and a draft with the PDF attached shows up in your Gmail Drafts, addressed to your own +test alias. Test mode only addresses drafts to your own addresses, so nothing is addressed to a real customer.</p>
+
+<p>A change order draft isn't a contract or legal advice. What a change order has to include, and whether it's binding, depends on your state, your original agreement and your trade. Check every line before you send it.</p>
+
+<h2 id="install">Rather have it set up for you?</h2>
+<div class="card">
+<p>We'll do the install for you. We set the script up in your own Google account, add your rate sheet and wording, run a test that only drafts to you, and turn it on with you.</p>
+<div class="btn-row">
+<a class="btn" href="mailto:hello@nocturnalworkflows.com?subject=Install%20request">Ask about an install</a>
+<span class="or" style="align-self:center;opacity:.8">or</span>
+<a class="btn ghost" href="https://calendly.com/conor-cammann/30min" target="_blank" rel="noopener">Book a call</a>
+</div>
+<p class="small">This opens an email to hello@nocturnalworkflows.com with the subject "Install request." Tell us your name and which kit you want set up, and we'll reply with next steps and a price before anything starts.</p>
+<p class="small">Asking doesn't commit you to anything. We don't promise more approved change orders or more money per job. After install, every change order is still a draft in your own account, and you decide what to send.</p>
+</div>
+
+<footer>Nocturnal Workflows builds practical AI tools that work in the background for small businesses. <a href="https://www.youtube.com/@NocturnalWorkflows" style="color:var(--teal)" target="_blank" rel="noopener">YouTube</a><br>This project is not affiliated with, endorsed by or sponsored by Google or any other company. All trademarks belong to their owners.<br><a href="privacy.html">Privacy note</a></footer>
+</div></body></html>
