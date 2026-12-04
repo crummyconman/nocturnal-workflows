@@ -17,8 +17,17 @@ p.lead{color:var(--muted);font-size:18px;margin:0 0 16px}
 .video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .caption{color:var(--muted);font-size:14px;margin-top:8px}
 .card{background:var(--panel);border-radius:14px;padding:24px;margin-top:16px}
-.catalog-btns{display:flex;flex-direction:column;gap:12px;margin-top:8px}
-.catalog-btns .btn{display:block;width:100%;text-align:center}
+.kit-groups{margin-top:4px}
+.kit-group{margin-top:22px}
+.kit-group:first-child{margin-top:8px}
+.kit-group h3{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.kit-list{list-style:none;padding:0;margin:0}
+.kit-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;padding:10px 0;border-top:1px solid #22385a}
+.kit-list a{color:var(--teal);text-decoration:none;font-weight:700}
+.kit-list a:hover,.kit-list a:focus-visible{text-decoration:underline}
+.kit-list .desc{color:var(--muted);flex:0 1 auto}
+.kit-list .desc::before{content:"— ";color:var(--muted)}
+.kit-note{margin:16px 0 0}
 .btn{display:inline-block;background:var(--teal);color:var(--navy);font-weight:700;padding:14px 22px;border-radius:10px;border:0;font-size:16px;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
 .btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
@@ -40,6 +49,9 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid #22385a;font-size:1
   .steps{grid-template-columns:1fr}
   header{flex-direction:column;align-items:flex-start;gap:16px}
   header nav{margin-left:0;width:100%;justify-content:flex-start}
+  .kit-list li{flex-direction:column;gap:2px;padding:8px 0}
+  .kit-list .desc{font-size:14px;flex:none}
+  .kit-list .desc::before{content:none}
 }
 @media (max-width:480px){
   .btn-row{flex-direction:column;align-items:stretch}
@@ -61,15 +73,26 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid #22385a;font-size:1
 
 <section id="tools">
 <p class="lead">Browse our catalog of free AI tools for small businesses. Pick one to see how it works and download it.</p>
-<div class="catalog-btns">
-<a class="btn" href="instant-lead-response.html">Instant Lead Response</a>
-<a class="btn" href="invoice-quote-reminders.html">Invoice Reminders + Quote Follow-Up</a>
-<a class="btn" href="change-order-drafter.html">Change-Order Drafter</a>
-<a class="btn" href="toolkit.html">Trades Paperwork Toolkit</a>
-<a class="btn" href="toolkit-repeat-customers.html">Trades Repeat Customer Toolkit</a>
-<a class="btn" href="toolkit-review-requests.html">Trades Review Request Toolkit</a>
+<!-- To add a kit, copy one <li> into the matching group below. -->
+<div class="kit-groups">
+<div class="kit-group">
+<h3>For trades</h3>
+<ul class="kit-list">
+<li><a href="change-order-drafter.html">Change-Order Drafter</a><span class="desc">Writes a priced change order for mid-job add-ons.</span></li>
+<li><a href="toolkit.html">Trades Paperwork Toolkit</a><span class="desc">Invoice and change-order packs already filled in for common trades.</span></li>
+<li><a href="toolkit-repeat-customers.html">Trades Repeat Customer Toolkit</a><span class="desc">Emails past customers when their next service is coming due.</span></li>
+<li><a href="toolkit-review-requests.html">Trades Review Request Toolkit</a><span class="desc">Emails a thank-you with your Google review link after a job.</span></li>
+</ul>
 </div>
-<p class="small" style="margin:12px 0 0">Direct download, no email required. The toolkit is the invoice and change-order kits already filled in for painting, handyman/drywall, cleaning or landscaping, with wording written for you. The Repeat Customer Toolkit emails past customers when their next service is coming due, and sends you a daily list of who's due. The Review Request Toolkit emails each customer a short thank-you with your Google review link a couple of days after a finished job.</p>
+<div class="kit-group">
+<h3>For any business</h3>
+<ul class="kit-list">
+<li><a href="invoice-quote-reminders.html">Invoice Reminders + Quote Follow-Up</a><span class="desc">Sends reminders for unpaid invoices and open quotes.</span></li>
+<li><a href="instant-lead-response.html">Instant Lead Response</a><span class="desc">Replies automatically when a new real estate web lead arrives.</span></li>
+</ul>
+</div>
+</div>
+<p class="small kit-note">Direct download, no email required.</p>
 </section>
 
 <h2>How it works</h2>
