@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a custom workflow | Nocturnal Workflows</title>
+<meta name="description" content="Tell us what's slowing your business down, and we build a workflow to fit it, in your own Google account. Setups are done by my AI assistant, and I check each setup before handoff.">
+<style>
+
+:root{--navy:#0d1b2e;--panel:#13263f;--teal:#2ad19b;--text:#e8eef6;--muted:#aab9cd}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--navy);color:var(--text);line-height:1.6}
+.wrap{max-width:820px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:40px;flex-wrap:wrap}header img{width:44px;height:44px;border-radius:10px}header b{font-size:18px}
+header .brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none}
+header nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:flex-end}header nav a{color:var(--teal);text-decoration:none}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 28px}h2{font-size:24px;margin:48px 0 12px}
+p.lead{color:var(--muted);font-size:18px;margin:0 0 16px}
+.video{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.caption{color:var(--muted);font-size:14px;margin-top:8px}
+.card{background:var(--panel);border-radius:14px;padding:24px;margin-top:16px}
+.catalog-btns{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.catalog-btns .btn{display:block;width:100%;text-align:center}
+.btn{display:inline-block;background:var(--teal);color:var(--navy);font-weight:700;padding:14px 22px;border-radius:10px;border:0;font-size:16px;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.btn-row .or{align-self:center;opacity:.8}
+.small{font-size:14px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;padding:0;list-style:none}
+.steps li{background:var(--panel);border-radius:14px;padding:20px 22px}
+.steps .n{display:block;color:var(--teal);font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:6px}
+.steps h3{font-size:18px;margin:0 0 8px;line-height:1.3}
+.steps p{margin:0;color:var(--muted)}
+.need p{margin:0 0 12px}
+.need p:last-child{margin-bottom:0}
+.faq .item{background:var(--panel);border-radius:14px;padding:16px 20px;margin-top:12px}
+.faq .item h3{font-size:16px;margin:0 0 8px;line-height:1.35}
+.faq .item p{margin:0}
+a{color:var(--teal)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid #22385a;font-size:14px;color:var(--muted)}
+@media (max-width:640px){
+  .steps{grid-template-columns:1fr}
+  header{flex-direction:column;align-items:flex-start;gap:16px}
+  header nav{margin-left:0;width:100%;justify-content:flex-start}
+}
+@media (max-width:480px){
+  .btn-row{flex-direction:column;align-items:stretch}
+  .btn-row .btn{text-align:center}
+  .btn-row .or{align-self:center}
+}
+.form-grid{display:grid;gap:14px;margin-top:12px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+label .opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],textarea,select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #2c4468;background:#0b1626;color:var(--text);font:inherit}
+textarea{min-height:92px;resize:vertical}
+fieldset{border:1px solid #2c4468;border-radius:10px;padding:12px 14px;margin:0}
+legend{font-weight:600;font-size:15px;padding:0 6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:6px 0}
+.check input{margin-top:5px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.price div{background:var(--panel);border-radius:14px;padding:20px 22px}
+.price b{display:block;font-size:30px;color:var(--teal)}
+.warn{border-left:4px solid var(--teal);padding:4px 0 4px 14px;color:var(--muted)}
+@media (max-width:640px){.price{grid-template-columns:1fr}}
+
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.hint{display:block;font-weight:400;color:var(--muted);font-size:14px;margin:0 0 6px}
+.price3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:12px}
+.price3 div{background:var(--panel);border-radius:14px;padding:20px 22px}
+.price3 b{display:block;font-size:30px;color:var(--teal)}
+.notice{border-left:4px solid var(--teal);background:var(--panel);border-radius:10px;padding:14px 16px;margin-top:12px}
+.err{color:#ffb4a8}
+#fallback{display:none;margin-top:12px}
+@media (max-width:640px){.price3{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<a class="brand" href="index.html"><img src="logo.png" alt="Nocturnal Workflows logo"><b>Nocturnal Workflows</b></a>
+<nav class="small"><a href="index.html#tools">Free tools</a><a href="custom.html">Custom workflow</a><a href="get-installed.html">Get it installed</a></nav>
+</header>
+
+<h1>A workflow built around how your business actually runs</h1>
+<p class="lead">Free workflows are a good start if one already fits. If yours doesn't, tell us what's slowing you down and how the work gets done today. We study what you share, find the bottleneck, and build a workflow to fit your business, in your own Google account.</p>
+<p class="lead">Setups are done by my AI assistant, and I check each setup before handoff. No live call, no screen-share, and we never get access to your accounts.</p>
+<p class="btn-row"><a class="btn" href="#request">Request a custom workflow</a><span class="or">or</span><a class="btn ghost" href="index.html#tools">Browse the free workflows</a></p>
+
+<h2>Price</h2>
+<div class="price">
+<div><b>$149</b>Small build: one workflow in one Google Sheet or Doc, a few steps, no unusual logic</div>
+<div><b>$249</b>Big build: up to two workflows, or one workflow with several tabs or more involved logic</div>
+</div>
+<p class="small" style="margin-top:12px"><b>How pricing works:</b> a small build, one workflow in one Google Sheet or Doc, with a few steps and no unusual logic, is $149. A big build, up to two workflows, or one workflow with several tabs or more involved logic, is $249. If what you need goes beyond a big build, we split it into separate builds, each priced as a small or big build, or decline it at no charge. We tell you which size it is in our plan, and nothing begins until you say yes. We send an invoice, and it's due only once the test run works. If we can't finish, you owe nothing. Online checkout isn't set up yet, so payment details come with the invoice. Prices are in US dollars. If sales tax applies where you are, it will be shown on your invoice. The finished workflow runs in your own Google account and is yours to use for your business. Our free downloads stay under the MIT license.</p>
+
+<h2>How it works</h2>
+<ol class="steps">
+<li><span class="n">Step 1</span><h3>Tell us how it works today</h3><p>Fill in the request below: what you want automated, the tools you use, and the steps as you do them now. You can add a link to sample files or a short screen recording you've shared yourself. Both are optional.</p></li>
+<li><span class="n">Step 2</span><h3>We find the bottleneck</h3><p>We study only what you shared and send a short plain-English plan within 2 business days: where the time goes, what we'd build, what it won't do, and the price. Nothing starts until you say yes.</p></li>
+<li><span class="n">Step 3</span><h3>We build it to fit</h3><p>Our AI assistant builds it in a test setup with made-up data. I check each setup before handoff. We never ask for your passwords or login.</p></li>
+<li><span class="n">Step 4</span><h3>You test it, then you pay</h3><p>You follow short written or video steps in your own Google account, stay signed in yourself, and click Google's permission screens yourself. You run a test that only emails you. You pay only after the test run works. If something we set up stops working the way we tested it in the first 30 days, we fix it at no extra charge. New features and changes aren't included.</p></li>
+</ol>
+
+<h2>What we can build, and what we can't</h2>
+<div class="card need">
+<p><b>We build with:</b> Google Sheets, Google Docs, Gmail and Google Apps Script, running in your own Google account (a free Gmail account works). Think follow-up lists, reminders that email you, drafts you review and send yourself, trackers, and templates filled in from a sheet.</p>
+<p><b>We don't:</b> log in to your accounts, take remote control of your computer, text your customers, take payments, or give legal, tax or financial advice. If what you need is outside this, or you already have software that does it well, we'll tell you plainly and you owe nothing. Nothing on this page is legal, tax or financial advice.</p>
+<p class="small">We don't promise results such as faster payments, more jobs or time saved. We build what we agree on and test it with you.</p>
+</div>
+
+<h2 id="request">Custom workflow request</h2>
+<div class="card">
+<p class="small" style="margin-top:0">The more detail you give, the better the fit. When you press the button, your answers are emailed to hello@nocturnalworkflows.com through FormSubmit, a free form-to-email service (see the <a href="privacy.html">privacy note</a>). We don't ask for your phone number or address. Please don't paste passwords, API keys, 2-step codes, bank or card numbers, or your customers' personal or sensitive details.</p>
+<form id="custom-form" class="form-grid" method="POST" action="https://formsubmit.co/hello@nocturnalworkflows.com" novalidate>
+<input type="hidden" name="_subject" value="Custom request">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://nocturnalworkflows.com/custom.html?sent=1#request">
+<input type="hidden" name="form" value="custom-request-v1">
+<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<div><label for="biz">Business name</label><input type="text" id="biz" name="business" required autocomplete="organization"></div>
+<div><label for="name">Your name</label><input type="text" id="name" name="name" required autocomplete="name"></div>
+<div><label for="email">Contact email</label><input type="email" id="email" name="email" required autocomplete="email"></div>
+<div><label for="type">Type of business</label><select id="type" name="business_type" required>
+<option value="">Choose one</option><option>Painting</option><option>Handyman / drywall</option><option>Cleaning</option><option>Landscaping</option><option>Plumbing</option><option>HVAC</option><option>Consulting / freelance</option><option>Retail / online shop</option><option>Other</option></select></div>
+<div><label for="type-other">If other, what?<span class="opt"> (optional)</span></label><input type="text" id="type-other" name="business_type_other"></div>
+<div><label for="want">What do you want automated?</label><span class="hint">In your own words. What job, and what's slowing you down?</span><textarea id="want" name="what_to_automate" required></textarea></div>
+<fieldset><legend>Tools you use for it today</legend>
+<label class="check"><input type="checkbox" name="tool" value="Gmail"> Gmail</label>
+<label class="check"><input type="checkbox" name="tool" value="Google Sheets / Docs"> Google Sheets or Docs</label>
+<label class="check"><input type="checkbox" name="tool" value="Excel / Word"> Excel or Word</label>
+<label class="check"><input type="checkbox" name="tool" value="Invoicing or accounting app"> An invoicing or accounting app (QuickBooks, FreshBooks or similar)</label>
+<label class="check"><input type="checkbox" name="tool" value="Job or scheduling app"> A job or scheduling app (Jobber, Housecall Pro or similar)</label>
+<label class="check"><input type="checkbox" name="tool" value="Paper / phone / text"> Paper, phone calls or text messages</label>
+<label class="check"><input type="checkbox" name="tool" value="Other"> Other (say below)</label>
+</fieldset>
+<div><label for="tools-other">Any other tools, or anything else about your setup <span class="opt">(optional)</span></label><input type="text" id="tools-other" name="tools_other"></div>
+<div><label for="steps">How is it done today, step by step?</label><span class="hint">List each step, from what starts it to what you do last. Include where you wait, retype things or forget things.</span><textarea id="steps" name="steps_today" required></textarea></div>
+<div><label for="freq">How often does it happen?</label><select id="freq" name="how_often" required>
+<option value="">Choose one</option><option>Several times a day</option><option>Daily</option><option>A few times a week</option><option>Weekly</option><option>Monthly</option><option>Seasonal or occasional</option></select></div>
+<div><label for="vol">Roughly how many each time, week or month? <span class="opt">(optional)</span></label><input type="text" id="vol" name="volume" placeholder="e.g. about 20 invoices a month"></div>
+<div><label for="done">What does "done" look like?</label><span class="hint">When this works, what should have happened, and what should you see?</span><textarea id="done" name="what_done_looks_like" required></textarea></div>
+<div><label for="google">Do you have a Google account it can run in?</label><select id="google" name="has_google_account" required>
+<option value="">Choose one</option><option>Yes</option><option>No, but I can make a free one</option><option>Not sure</option></select></div>
+<div><label for="files">Link to sample files <span class="opt">(optional)</span></label><span class="hint">Upload to your own Google Drive, set to "anyone with the link can view", and paste the link. Remove customers' names, emails, phone numbers and addresses, and any passwords, API keys or other sensitive details, first. Use made-up sample data if you can.</span><input type="text" id="files" name="sample_files_link" inputmode="url" placeholder="https://"></div>
+<div><label for="video">Link to a short screen recording <span class="opt">(optional)</span></label><span class="hint">Record yourself doing the task (Loom or similar, your own account) and paste the share link. Skip it if you'd rather just write the steps. Keep customer details, passwords and other sensitive details off the screen.</span><input type="text" id="video" name="screen_recording_link" inputmode="url" placeholder="https://"></div>
+<label class="check"><input type="checkbox" id="consent" name="consent" value="yes" required> I agree that Nocturnal Workflows, including the AI assistant it uses, may use what I send only to reply to me, scope and build my workflow and, for 30 days after handoff, fix it if something set up stops working the way we tested it (new features and changes aren't included), as described in the <a href="privacy.html">privacy note</a>. I understand my answers are sent through FormSubmit to hello@nocturnalworkflows.com. I won't send passwords, API keys, 2-step codes, bank or card numbers, or my customers' personal or sensitive details.</label>
+<div><button type="submit" class="btn" id="send">Send my request</button></div>
+<p id="form-msg" class="small" role="status" aria-live="polite"></p>
+<div id="fallback" class="notice"><p class="small" style="margin:0 0 8px">That didn't go through. Nothing was sent. You can send the same answers by email instead: press the button to open an email to hello@nocturnalworkflows.com, or copy the text below into an email with the subject "Custom request".</p>
+<p><a class="btn ghost" id="mailto-link" href="mailto:hello@nocturnalworkflows.com?subject=Custom%20request">Open an email with my answers</a></p>
+<textarea id="fallback-text" readonly aria-label="Your answers, to copy"></textarea></div>
+</form>
+<noscript><p class="small">Without JavaScript the button still works: it sends the form through FormSubmit, which may ask you to tick a quick "I'm not a robot" box first. Or email <a href="mailto:hello@nocturnalworkflows.com?subject=Custom%20request">hello@nocturnalworkflows.com</a> with the subject "Custom request" and the details listed above.</p></noscript>
+</div>
+
+<h2>Good to know</h2>
+<div class="faq">
+<div class="item"><h3>Do you watch me work, or take over my computer?</h3><p>No. We work only from what you write down and the optional links you share. There is no live call, no screen-share and no remote access. If we have a question, we ask by email.</p></div>
+<div class="item"><h3>What do you do with what I share?</h3><p>We use it only to reply to you, work out what to build, build it and support it for 30 days after handoff. We don't sell it. We keep it in a project folder and our email account, and delete it about 30 days after the support period ends, or sooner if you ask. Our AI assistant reads it, and its AI service provider may process the text and files you share. Details are in the <a href="privacy.html">privacy note</a>.</p></div>
+<div class="item"><h3>Do I stay in control of my own accounts?</h3><p>Yes. The workflow runs in your own Google account. You stay signed in yourself and click every Google permission screen yourself. We never ask for your Google password or login or your 2-step codes. Anything it emails still goes out from your Gmail under your name, so you remain the sender and are responsible for following the email and privacy rules that apply to you. Nothing here is legal advice.</p></div>
+<div class="item"><h3>What if it doesn't work, or you can't build it?</h3><p>If we can't finish, there's no charge. After handoff, if something we set up stops working the way we tested it in the first 30 days, we fix it at no extra charge. New features and changes aren't included, but you can ask about a separate build.</p></div>
+<div class="item"><h3>Do I need a custom workflow at all?</h3><p>Maybe not. Our <a href="index.html#tools">free workflows</a> are free to download, with a setup guide, and you can set them up yourself. If you want one of them set up for you instead, see <a href="get-installed.html">Get it installed</a>.</p></div>
+</div>
+
+<footer>Nocturnal Workflows builds practical AI tools that work in the background for small businesses. Setups are done by my AI assistant, and I check each setup before handoff. <a href="privacy.html">Privacy note</a> &middot; <a href="https://www.youtube.com/@NocturnalWorkflows" target="_blank" rel="noopener">YouTube</a></footer>
+</div>
+<script>
+(function(){
+// Submission settings. 'formsubmit' sends through FormSubmit's free AJAX endpoint and falls back to email on any failure.
+// Set MODE to 'mailto' to skip the third-party service and only open an email in the visitor's own email app.
+var MODE='formsubmit';
+var ENDPOINT='https://formsubmit.co/ajax/hello@nocturnalworkflows.com';
+var TO='hello@nocturnalworkflows.com',SUBJECT='Custom request';
+var f=document.getElementById('custom-form'),msg=document.getElementById('form-msg'),fb=document.getElementById('fallback');
+if(/[?&]sent=1/.test(location.search)){msg.textContent='Thanks, your request was sent. We will reply to the email you gave within 2 business days. Nothing starts, and you owe nothing, until you say yes to our plan.';}
+function g(id){return (document.getElementById(id).value||'').trim();}
+function checked(n){return Array.prototype.map.call(document.querySelectorAll('input[name='+n+']:checked'),function(e){return e.value;}).join(', ');}
+function missingList(){
+var need=[['biz','business name'],['name','your name'],['email','contact email'],['type','type of business'],['want','what you want automated'],['steps','how it is done today'],['freq','how often it happens'],['done','what "done" looks like'],['google','whether you have a Google account']];
+var m=need.filter(function(p){return !g(p[0]);}).map(function(p){return p[1];});
+if(!checked('tool')&&!g('tools-other'))m.push('the tools you use');
+if(!document.getElementById('consent').checked)m.push('the consent box');
+return m;}
+function plain(){
+var t=g('type')+(g('type-other')?' ('+g('type-other')+')':'');
+return [SUBJECT,'',
+'Business: '+g('biz'),'Name: '+g('name'),'Contact email: '+g('email'),'Type of business: '+t,
+'','What I want automated:',g('want'),
+'','Tools I use today: '+(checked('tool')||'(none ticked)')+(g('tools-other')?' | Other: '+g('tools-other'):''),
+'','How it is done today, step by step:',g('steps'),
+'','How often: '+g('freq'),'Volume: '+(g('vol')||'(blank)'),
+'','What done looks like:',g('done'),
+'','Google account to run it in: '+g('google'),
+'Sample files link: '+(g('files')||'(none)'),'Screen recording link: '+(g('video')||'(none)'),
+'','Consent: I agree that Nocturnal Workflows, including the AI assistant it uses, may use this only to reply, scope, build and support my workflow (privacy note: https://nocturnalworkflows.com/privacy.html). I am not sending passwords, API keys, 2-step codes, bank or card numbers, or my customers\' personal or sensitive details.'].join('\n');}
+function showFallback(){
+var body=plain();
+document.getElementById('fallback-text').value=body;
+document.getElementById('mailto-link').href='mailto:'+TO+'?subject='+encodeURIComponent(SUBJECT)+'&body='+encodeURIComponent(body.length>1800?body.slice(0,1800)+'\n[...see the full text pasted below]':body);
+fb.style.display='block';}
+function badLink(id){var v=g(id);return v&&!/^https:\/\//i.test(v);}
+f.addEventListener('submit',function(e){
+e.preventDefault();
+fb.style.display='none';msg.className='small';
+var m=missingList();
+if(m.length){msg.className='small err';msg.textContent='Please fill in: '+m.join(', ')+'.';return;}
+if(badLink('files')||badLink('video')){msg.className='small err';msg.textContent='Links must start with https://. Or leave them blank.';return;}
+if(document.querySelector('input[name=_honey]').value){return;}
+if(MODE==='mailto'){showFallback();msg.textContent='Use the button below to open an email, then press Send in your own email app.';return;}
+var em=g('email');var btn=document.getElementById('send');btn.disabled=true;msg.textContent='Sending...';
+var fd=new FormData(f);
+fd.set('_subject',SUBJECT+': '+g('biz'));
+fd.set('tools_ticked',checked('tool')||'(none ticked)');
+fd.set('_captcha','false');
+var ctl=('AbortController' in window)?new AbortController():null;
+var timer=setTimeout(function(){if(ctl)ctl.abort();},15000);
+fetch(ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'},signal:ctl?ctl.signal:undefined})
+.then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
+.then(function(x){clearTimeout(timer);btn.disabled=false;
+if(x.ok&&(x.j.success===true||x.j.success==='true')){f.reset();msg.className='small';msg.textContent='Thanks, your request was sent. We will reply to '+em+' within 2 business days. Nothing starts, and you owe nothing, until you say yes to our plan.';}
+else{msg.className='small err';msg.textContent='Sorry, that did not go through.';showFallback();}})
+.catch(function(){clearTimeout(timer);btn.disabled=false;msg.className='small err';msg.textContent='Sorry, that did not go through.';showFallback();});
+});
+})();
+</script>
+</body></html>
