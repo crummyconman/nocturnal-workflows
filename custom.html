@@ -108,12 +108,8 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 
 <h2 id="request">Custom workflow request</h2>
 <div class="card">
-<p class="small" style="margin-top:0">The more detail you give, the better the fit. When you press the button, your answers are emailed to hello@nocturnalworkflows.com through FormSubmit, a free form-to-email service (see the <a href="privacy.html">privacy note</a>). We don't ask for your phone number or address. Please don't paste passwords, API keys, 2-step codes, bank or card numbers, or your customers' personal or sensitive details.</p>
-<form id="custom-form" class="form-grid" method="POST" action="https://formsubmit.co/hello@nocturnalworkflows.com" novalidate>
-<input type="hidden" name="_subject" value="Custom request">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_next" value="https://nocturnalworkflows.com/custom.html?sent=1#request">
-<input type="hidden" name="form" value="custom-request-v1">
+<p class="small" style="margin-top:0">The more detail you give, the better the fit. This form doesn't send anything to a server. When you press the button, it opens an email to hello@nocturnalworkflows.com, with your answers filled in, in your own email app. You review it and press Send yourself (see the <a href="privacy.html">privacy note</a>). We don't ask for your phone number or address. Please don't paste passwords, API keys, 2-step codes, bank or card numbers, or your customers' personal or sensitive details.</p>
+<form id="custom-form" class="form-grid" novalidate>
 <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 <div><label for="biz">Business name</label><input type="text" id="biz" name="business" required autocomplete="organization"></div>
 <div><label for="name">Your name</label><input type="text" id="name" name="name" required autocomplete="name"></div>
@@ -141,14 +137,14 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 <option value="">Choose one</option><option>Yes</option><option>No, but I can make a free one</option><option>Not sure</option></select></div>
 <div><label for="files">Link to sample files <span class="opt">(optional)</span></label><span class="hint">Upload to your own Google Drive, set to "anyone with the link can view", and paste the link. Remove customers' names, emails, phone numbers and addresses, and any passwords, API keys or other sensitive details, first. Use made-up sample data if you can.</span><input type="text" id="files" name="sample_files_link" inputmode="url" placeholder="https://"></div>
 <div><label for="video">Link to a short screen recording <span class="opt">(optional)</span></label><span class="hint">Record yourself doing the task (Loom or similar, your own account) and paste the share link. Skip it if you'd rather just write the steps. Keep customer details, passwords and other sensitive details off the screen.</span><input type="text" id="video" name="screen_recording_link" inputmode="url" placeholder="https://"></div>
-<label class="check"><input type="checkbox" id="consent" name="consent" value="yes" required> I agree that Nocturnal Workflows, including the AI assistant it uses, may use what I send only to reply to me, scope and build my workflow and, for 30 days after handoff, fix it if something set up stops working the way we tested it (new features and changes aren't included), as described in the <a href="privacy.html">privacy note</a>. I understand my answers are sent through FormSubmit to hello@nocturnalworkflows.com. I won't send passwords, API keys, 2-step codes, bank or card numbers, or my customers' personal or sensitive details.</label>
-<div><button type="submit" class="btn" id="send">Send my request</button></div>
+<label class="check"><input type="checkbox" id="consent" name="consent" value="yes" required> I agree that Nocturnal Workflows, including the AI assistant it uses, may use what I send only to reply to me, scope and build my workflow and, for 30 days after handoff, fix it if something set up stops working the way we tested it (new features and changes aren't included), as described in the <a href="privacy.html">privacy note</a>. I won't send passwords, API keys, 2-step codes, bank or card numbers, or my customers' personal or sensitive details.</label>
+<div><button type="submit" class="btn" id="send">Open the email to send</button></div>
 <p id="form-msg" class="small" role="status" aria-live="polite"></p>
-<div id="fallback" class="notice"><p class="small" style="margin:0 0 8px">That didn't go through. Nothing was sent. You can send the same answers by email instead: press the button to open an email to hello@nocturnalworkflows.com, or copy the text below into an email with the subject "Custom request".</p>
+<div id="fallback" class="notice"><p class="small" style="margin:0 0 8px">Nothing has been sent yet. Press the button to open an email to hello@nocturnalworkflows.com with your answers filled in, in your own email app, then review it and press Send yourself. Or copy the text below into an email with the subject "Custom request".</p>
 <p><a class="btn ghost" id="mailto-link" href="mailto:hello@nocturnalworkflows.com?subject=Custom%20request">Open an email with my answers</a></p>
 <textarea id="fallback-text" readonly aria-label="Your answers, to copy"></textarea></div>
 </form>
-<noscript><p class="small">Without JavaScript the button still works: it sends the form through FormSubmit, which may ask you to tick a quick "I'm not a robot" box first. Or email <a href="mailto:hello@nocturnalworkflows.com?subject=Custom%20request">hello@nocturnalworkflows.com</a> with the subject "Custom request" and the details listed above.</p></noscript>
+<noscript><p class="small">This button needs JavaScript. Without it, email <a href="mailto:hello@nocturnalworkflows.com?subject=Custom%20request">hello@nocturnalworkflows.com</a> with the subject "Custom request" and the details listed above.</p></noscript>
 </div>
 
 <h2>Good to know</h2>
@@ -164,13 +160,10 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 </div>
 <script>
 (function(){
-// Submission settings. 'formsubmit' sends through FormSubmit's free AJAX endpoint and falls back to email on any failure.
-// Set MODE to 'mailto' to skip the third-party service and only open an email in the visitor's own email app.
-var MODE='formsubmit';
-var ENDPOINT='https://formsubmit.co/ajax/hello@nocturnalworkflows.com';
+// Submission setting. 'mailto' opens an email with the answers filled in, in the visitor's own email app (like get-installed.html).
+var MODE='mailto';
 var TO='hello@nocturnalworkflows.com',SUBJECT='Custom request';
 var f=document.getElementById('custom-form'),msg=document.getElementById('form-msg'),fb=document.getElementById('fallback');
-if(/[?&]sent=1/.test(location.search)){msg.textContent='Thanks, your request was sent. We will reply to the email you gave within 2 business days. Nothing starts, and you owe nothing, until you say yes to our plan.';}
 function g(id){return (document.getElementById(id).value||'').trim();}
 function checked(n){return Array.prototype.map.call(document.querySelectorAll('input[name='+n+']:checked'),function(e){return e.value;}).join(', ');}
 function missingList(){
@@ -204,20 +197,12 @@ var m=missingList();
 if(m.length){msg.className='small err';msg.textContent='Please fill in: '+m.join(', ')+'.';return;}
 if(badLink('files')||badLink('video')){msg.className='small err';msg.textContent='Links must start with https://. Or leave them blank.';return;}
 if(document.querySelector('input[name=_honey]').value){return;}
-if(MODE==='mailto'){showFallback();msg.textContent='Use the button below to open an email, then press Send in your own email app.';return;}
-var em=g('email');var btn=document.getElementById('send');btn.disabled=true;msg.textContent='Sending...';
-var fd=new FormData(f);
-fd.set('_subject',SUBJECT+': '+g('biz'));
-fd.set('tools_ticked',checked('tool')||'(none ticked)');
-fd.set('_captcha','false');
-var ctl=('AbortController' in window)?new AbortController():null;
-var timer=setTimeout(function(){if(ctl)ctl.abort();},15000);
-fetch(ENDPOINT,{method:'POST',body:fd,headers:{'Accept':'application/json'},signal:ctl?ctl.signal:undefined})
-.then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
-.then(function(x){clearTimeout(timer);btn.disabled=false;
-if(x.ok&&(x.j.success===true||x.j.success==='true')){f.reset();msg.className='small';msg.textContent='Thanks, your request was sent. We will reply to '+em+' within 2 business days. Nothing starts, and you owe nothing, until you say yes to our plan.';}
-else{msg.className='small err';msg.textContent='Sorry, that did not go through.';showFallback();}})
-.catch(function(){clearTimeout(timer);btn.disabled=false;msg.className='small err';msg.textContent='Sorry, that did not go through.';showFallback();});
+if(MODE==='mailto'){
+showFallback();
+var link=document.getElementById('mailto-link');
+msg.textContent='Opening your email app. If nothing opens, use the button below, or copy the text below into an email to '+TO+' with the subject "'+SUBJECT+'".';
+window.location.href=link.href;
+return;}
 });
 })();
 </script>
