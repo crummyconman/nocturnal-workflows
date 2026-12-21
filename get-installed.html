@@ -35,6 +35,12 @@ p.lead{color:var(--muted);font-size:18px;margin:0 0 16px}
 .faq .item h3{font-size:16px;margin:0 0 8px;line-height:1.35}
 .faq .item p{margin:0}
 a{color:var(--teal)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#f5a3a3}
+.ok{color:var(--teal)}
+.btn:disabled{opacity:.6;cursor:wait}
+.notice{display:none;background:var(--input);border:1px solid var(--border);border-radius:10px;padding:14px;margin-top:12px}
+.notice textarea{min-height:140px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid #22385a;font-size:14px;color:var(--muted)}
 @media (max-width:640px){
   .steps{grid-template-columns:1fr}
@@ -65,7 +71,7 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 <body><div class="wrap">
 <header>
 <a class="brand" href="index.html"><img src="logo.png" alt="Nocturnal Workflows logo"><b>Nocturnal Workflows</b></a>
-<nav class="small"><a href="index.html#tools">Free tools</a><a href="custom.html">Custom workflow</a><a href="get-installed.html">Get it installed</a></nav>
+<nav class="small"><a href="index.html#tools">Free tools</a><a href="custom.html">Custom workflow</a><a href="get-installed.html">Get it installed</a><a href="contact.html">Contact</a></nav>
 </header>
 
 <h1>Get it installed</h1>
@@ -82,7 +88,7 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 
 <h2>How it works</h2>
 <ol class="steps">
-<li><span class="n">Step 1</span><h3>Send the details</h3><p>Fill in the form below. It opens an email to us with your answers. Attach any invoice or quote examples to that email (see "What to send").</p></li>
+<li><span class="n">Step 1</span><h3>Send the details</h3><p>Fill in the form below to send your request straight from this page. If you have invoice or quote examples or a logo to share, you can reply with them once we email you back (see "What to send").</p></li>
 <li><span class="n">Step 2</span><h3>We confirm the scope</h3><p>We reply within 2 business days with a short scope (which kit, what it will do, what you need) and the price. Nothing starts until you say yes.</p></li>
 <li><span class="n">Step 3</span><h3>We prepare it</h3><p>Our AI assistant builds your copy of the kit from your details, in a test setup with made-up data. I check each setup before handoff. We never ask for your Google password or login.</p></li>
 <li><span class="n">Step 4</span><h3>Follow the steps, then test</h3><p>You follow short written or video steps, stay signed in to your own Google account, and click Google's permission screens yourself. We never ask for your Google password or login. You run a test that only emails you. No live call is required; if you get stuck, we can help by email. Then we hand it over with a one-page guide. After handoff, if something I set up stops working the way we tested it in the first 30 days, I'll fix it at no extra charge. New features and changes aren't included.</p></li>
@@ -103,8 +109,9 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 
 <h2 id="intake">Install request form</h2>
 <div class="card">
-<p class="small" style="margin-top:0">This form doesn't send anything to a server. When you press the button, it opens an email to hello@nocturnalworkflows.com, with your answers filled in, in your own email app. You review it and press Send yourself. Attach your examples to that email.</p>
+<p class="small" style="margin-top:0">When you press Send install request, your answers are sent to Nocturnal Workflows. If the web form isn't available, you can send the same answers by email instead (see the <a href="privacy.html">privacy note</a>). This form has no file upload; if you have invoice or quote examples or a logo to share, reply with them when we email you back, or email hello@nocturnalworkflows.com directly.</p>
 <form id="intake-form" class="form-grid" novalidate>
+<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website_url" tabindex="-1" autocomplete="off"></label></div>
 <div><label for="biz">Business name</label><input type="text" id="biz" required autocomplete="organization"></div>
 <div><label for="name">Your name</label><input type="text" id="name" required autocomplete="name"></div>
 <div><label for="trade">Trade or type of business</label><select id="trade" required>
@@ -130,8 +137,11 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 <div><label for="addr">Business mailing address <span class="opt">(required for quote follow-ups; a street address, PO box or mailbox is fine)</span></label><input type="text" id="addr" autocomplete="street-address"></div>
 <div><label for="pay">How your customers pay you <span class="opt">(for the reminder wording, e.g. a payment link, bank transfer, check)</span></label><input type="text" id="pay"></div>
 <label class="check"><input type="checkbox" id="consent" required> I agree that Nocturnal Workflows, including the AI assistant it uses, may use what I send only to reply to me, scope and build my setup and, for 30 days after handoff, fix it if something set up stops working the way we tested it (new features and changes aren't included), as described in the <a href="privacy.html">privacy note</a>. I won't send Google passwords or login details, 2-step codes, bank or card numbers, or my customers' personal details.</label>
-<div><button type="submit" class="btn">Open the email to send</button></div>
-<p id="form-msg" class="small" role="status"></p>
+<div><button type="submit" class="btn" id="send">Send install request</button></div>
+<p id="form-msg" class="small" role="status" aria-live="polite"></p>
+<div id="fallback" class="notice"><p class="small" style="margin:0 0 8px">The web form couldn't send right now. Press the button below to open an email to hello@nocturnalworkflows.com with your answers filled in, or copy the text below into an email with the subject "Install request".</p>
+<p><a class="btn ghost" id="mailto-link" href="mailto:hello@nocturnalworkflows.com?subject=Install%20request">Open an email with my answers</a></p>
+<textarea id="fallback-text" readonly aria-label="Your answers, to copy"></textarea></div>
 </form>
 <noscript><p class="small">This button needs JavaScript. Without it, email <a href="mailto:hello@nocturnalworkflows.com?subject=Install%20request">hello@nocturnalworkflows.com</a> with the subject "Install request" and the details listed above.</p></noscript>
 </div>
@@ -144,30 +154,71 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 <div class="item"><h3>Do I need the install at all?</h3><p>No. Both kits are free to download, with a setup guide, and you can set them up yourself. See <a href="index.html#tools">the free tools</a>.</p></div>
 </div>
 
-<footer>Nocturnal Workflows builds practical AI tools that work in the background for small businesses. Setups are done by my AI assistant, and I check each setup before handoff. <a href="privacy.html">Privacy note</a> &middot; <a href="https://www.youtube.com/@NocturnalWorkflows" target="_blank" rel="noopener">YouTube</a></footer>
+<footer>Nocturnal Workflows builds practical AI tools that work in the background for small businesses. Setups are done by my AI assistant, and I check each setup before handoff. <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy note</a> &middot; <a href="https://www.youtube.com/@NocturnalWorkflows" target="_blank" rel="noopener">YouTube</a></footer>
 </div>
 <script>
 (function(){
-var f=document.getElementById('intake-form'),msg=document.getElementById('form-msg');
+// Set to deployed Google Apps Script Web App /exec URL after Conor deploys ContactEndpoint.gs.
+var ENDPOINT='https://script.google.com/macros/s/AKfycbzopi2uIes2mvsrnDvlT16VNptBfm8EAQKxcOGcCHlrHspLtRrgIgOtpv2JNducUxjr/exec';
+var TO='hello@nocturnalworkflows.com',SUBJECT='Install request';
+var f=document.getElementById('intake-form'),msg=document.getElementById('form-msg'),fb=document.getElementById('fallback'),btn=document.getElementById('send');
 function vals(n){return Array.prototype.map.call(document.querySelectorAll('input[name='+n+']:checked'),function(e){return e.value;}).join(', ')||'(none selected)';}
 function v(id){return (document.getElementById(id).value||'').trim()||'(blank)';}
+function g(id){return (document.getElementById(id).value||'').trim();}
+function submitWebInquiry(endpoint,payload,onSuccess,onFallback){
+  if(!endpoint){onFallback('The web form isn\'t available right now.');return;}
+  fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+    .then(function(res){if(!res.ok)throw new Error('HTTP '+res.status);return res.json();})
+    .then(function(data){if(data&&data.ok){onSuccess();}else{onFallback((data&&data.error)||'Could not send right now.');}})
+    .catch(function(){onFallback('Could not reach the form right now.');});
+}
+function plain(){
+return [SUBJECT,'',
+'Business name: '+v('biz'),'Name: '+v('name'),'Trade: '+v('trade')+(g('trade-other')?' ('+g('trade-other')+')':''),
+'Contact email: '+v('email'),'Google account for the workflow: '+v('gmail'),
+'Workflow(s): '+vals('kit'),'Tools used today: '+vals('tool'),'More about how I quote and invoice: '+v('tools-other'),
+'Invoice/quote examples: '+v('examples'),'Brand details: '+v('brand'),'Business mailing address: '+v('addr'),'How customers pay me: '+v('pay'),
+'','Consent: I agree that Nocturnal Workflows, including the AI assistant it uses, may use this only to reply, scope, build and, for 30 days after handoff, fix it if something set up stops working the way we tested it (new features and changes aren\'t included) (privacy note: https://nocturnalworkflows.com/privacy.html). I am not sending Google passwords or login details, 2-step codes, bank or card numbers, or my customers\' personal details.'].join('\n');
+}
+function showFallback(reason){
+var body=plain();
+document.getElementById('fallback-text').value=body;
+document.getElementById('mailto-link').href='mailto:'+TO+'?subject='+encodeURIComponent(SUBJECT)+'&body='+encodeURIComponent(body.length>1800?body.slice(0,1800)+'\n[...see the full text pasted below]':body);
+fb.style.display='block';
+msg.className='small err';
+msg.textContent=reason+' Use the email button or copy the text below to send it to '+TO+'.';
+}
 f.addEventListener('submit',function(e){
 e.preventDefault();
+fb.style.display='none';msg.className='small';
 var missing=[];
-['biz','name','trade','email'].forEach(function(id){if(!document.getElementById(id).value.trim())missing.push(id);});
-if(!document.querySelector('input[name=kit]:checked'))missing.push('kit');
+['biz','name','trade','email'].forEach(function(id){if(!g(id))missing.push(id);});
+if(!document.querySelector('input[name=kit]:checked'))missing.push('workflow');
 if(!document.getElementById('consent').checked)missing.push('consent');
-if(missing.length){msg.textContent='Please fill in: business name, your name, trade, contact email, at least one kit, and tick the consent box.';return;}
-var body=['Install request','',
-'Business name: '+v('biz'),'Name: '+v('name'),'Trade: '+v('trade')+(document.getElementById('trade-other').value.trim()?' ('+v('trade-other')+')':''),
-'Contact email: '+v('email'),'Google account for the kit: '+v('gmail'),
-'Kit(s): '+vals('kit'),'Tools used today: '+vals('tool'),'More about how I quote and invoice: '+v('tools-other'),
-'Invoice/quote examples: '+v('examples'),'Brand details: '+v('brand'),'Business mailing address: '+v('addr'),'How customers pay me: '+v('pay'),
-'','Consent: I agree that Nocturnal Workflows, including the AI assistant it uses, may use this only to reply, scope, build and, for 30 days after handoff, fix it if something set up stops working the way we tested it (new features and changes aren\'t included) (privacy note: https://nocturnalworkflows.com/privacy.html). I am not sending Google passwords or login details, 2-step codes, bank or card numbers, or my customers\' personal details.',
-'','(Attach invoice/quote examples and logo to this email.)'].join('\n');
-var url='mailto:hello@nocturnalworkflows.com?subject='+encodeURIComponent('Install request')+'&body='+encodeURIComponent(body);
-msg.textContent='Opening your email app. If nothing opens, email hello@nocturnalworkflows.com with the subject "Install request" and these details.';
-window.location.href=url;
+if(missing.length){msg.className='small err';msg.textContent='Please fill in: business name, your name, trade, contact email, at least one workflow, and tick the consent box.';return;}
+if(!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(g('email'))){msg.className='small err';msg.textContent='Please enter a valid email address.';return;}
+var hp=(document.querySelector('input[name=website_url]').value||'').trim();
+if(hp){showFallback('The web form couldn\'t send right now.');return;}
+btn.disabled=true;msg.textContent='Sending...';
+submitWebInquiry(ENDPOINT,{
+  form_type:'install',
+  source_page:window.location.pathname||'/get-installed.html',
+  name:g('name'),
+  business:g('biz'),
+  email:g('email'),
+  topic:vals('kit'),
+  details:plain(),
+  consent:'yes',
+  website_url:hp
+},function(){
+  btn.disabled=false;
+  msg.className='small ok';
+  msg.textContent='Install request sent. We\'ll reply to '+g('email')+' within 2 business days with a short scope.';
+  f.reset();
+},function(reason){
+  btn.disabled=false;
+  showFallback(reason);
+});
 });
 })();
 </script>

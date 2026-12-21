@@ -76,7 +76,7 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 <body><div class="wrap">
 <header>
 <a class="brand" href="index.html"><img src="logo.png" alt="Nocturnal Workflows logo"><b>Nocturnal Workflows</b></a>
-<nav class="small"><a href="index.html#tools">Free tools</a><a href="custom.html">Custom workflow</a><a href="get-installed.html">Get it installed</a></nav>
+<nav class="small"><a href="index.html#tools">Free tools</a><a href="custom.html">Custom workflow</a><a href="get-installed.html">Get it installed</a><a href="contact.html">Contact</a></nav>
 </header>
 
 <h1>A workflow built around how your business actually runs</h1>
@@ -108,9 +108,9 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 
 <h2 id="request">Custom workflow request</h2>
 <div class="card">
-<p class="small" style="margin-top:0">The more detail you give, the better the fit. This form doesn't send anything to a server. When you press the button, it opens an email to hello@nocturnalworkflows.com, with your answers filled in, in your own email app. You review it and press Send yourself (see the <a href="privacy.html">privacy note</a>). We don't ask for your phone number or address. Please don't paste passwords, API keys, 2-step codes, bank or card numbers, or your customers' personal or sensitive details.</p>
+<p class="small" style="margin-top:0">The more detail you give, the better the fit. When you press Send request, your answers are sent to Nocturnal Workflows. If the web form isn't available, you can send the same answers by email instead (see the <a href="privacy.html">privacy note</a>). We don't ask for your phone number or address. Please don't paste passwords, API keys, 2-step codes, bank or card numbers, or your customers' personal or sensitive details.</p>
 <form id="custom-form" class="form-grid" novalidate>
-<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website_url" tabindex="-1" autocomplete="off"></label></div>
 <div><label for="biz">Business name</label><input type="text" id="biz" name="business" required autocomplete="organization"></div>
 <div><label for="name">Your name</label><input type="text" id="name" name="name" required autocomplete="name"></div>
 <div><label for="email">Contact email</label><input type="email" id="email" name="email" required autocomplete="email"></div>
@@ -138,9 +138,9 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 <div><label for="files">Link to sample files <span class="opt">(optional)</span></label><span class="hint">Upload to your own Google Drive, set to "anyone with the link can view", and paste the link. Remove customers' names, emails, phone numbers and addresses, and any passwords, API keys or other sensitive details, first. Use made-up sample data if you can.</span><input type="text" id="files" name="sample_files_link" inputmode="url" placeholder="https://"></div>
 <div><label for="video">Link to a short screen recording <span class="opt">(optional)</span></label><span class="hint">Record yourself doing the task (Loom or similar, your own account) and paste the share link. Skip it if you'd rather just write the steps. Keep customer details, passwords and other sensitive details off the screen.</span><input type="text" id="video" name="screen_recording_link" inputmode="url" placeholder="https://"></div>
 <label class="check"><input type="checkbox" id="consent" name="consent" value="yes" required> I agree that Nocturnal Workflows, including the AI assistant it uses, may use what I send only to reply to me, scope and build my workflow and, for 30 days after handoff, fix it if something set up stops working the way we tested it (new features and changes aren't included), as described in the <a href="privacy.html">privacy note</a>. I won't send passwords, API keys, 2-step codes, bank or card numbers, or my customers' personal or sensitive details.</label>
-<div><button type="submit" class="btn" id="send">Open the email to send</button></div>
+<div><button type="submit" class="btn" id="send">Send request</button></div>
 <p id="form-msg" class="small" role="status" aria-live="polite"></p>
-<div id="fallback" class="notice"><p class="small" style="margin:0 0 8px">Nothing has been sent yet. Press the button to open an email to hello@nocturnalworkflows.com with your answers filled in, in your own email app, then review it and press Send yourself. Or copy the text below into an email with the subject "Custom request".</p>
+<div id="fallback" class="notice"><p class="small" style="margin:0 0 8px">The web form couldn't send right now. Press the button below to open an email to hello@nocturnalworkflows.com with your answers filled in, or copy the text below into an email with the subject "Custom request".</p>
 <p><a class="btn ghost" id="mailto-link" href="mailto:hello@nocturnalworkflows.com?subject=Custom%20request">Open an email with my answers</a></p>
 <textarea id="fallback-text" readonly aria-label="Your answers, to copy"></textarea></div>
 </form>
@@ -156,16 +156,23 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 <div class="item"><h3>Do I need a custom workflow at all?</h3><p>Maybe not. Our <a href="index.html#tools">free workflows</a> are free to download, with a setup guide, and you can set them up yourself. If you want one of them set up for you instead, see <a href="get-installed.html">Get it installed</a>.</p></div>
 </div>
 
-<footer>Nocturnal Workflows builds practical AI tools that work in the background for small businesses. Setups are done by my AI assistant, and I check each setup before handoff. <a href="privacy.html">Privacy note</a> &middot; <a href="https://www.youtube.com/@NocturnalWorkflows" target="_blank" rel="noopener">YouTube</a></footer>
+<footer>Nocturnal Workflows builds practical AI tools that work in the background for small businesses. Setups are done by my AI assistant, and I check each setup before handoff. <a href="contact.html">Contact</a> &middot; <a href="privacy.html">Privacy note</a> &middot; <a href="https://www.youtube.com/@NocturnalWorkflows" target="_blank" rel="noopener">YouTube</a></footer>
 </div>
 <script>
 (function(){
-// Submission setting. 'mailto' opens an email with the answers filled in, in the visitor's own email app (like get-installed.html).
-var MODE='mailto';
+// Set to deployed Google Apps Script Web App /exec URL after Conor deploys ContactEndpoint.gs.
+var ENDPOINT='https://script.google.com/macros/s/AKfycbzopi2uIes2mvsrnDvlT16VNptBfm8EAQKxcOGcCHlrHspLtRrgIgOtpv2JNducUxjr/exec';
 var TO='hello@nocturnalworkflows.com',SUBJECT='Custom request';
-var f=document.getElementById('custom-form'),msg=document.getElementById('form-msg'),fb=document.getElementById('fallback');
+var f=document.getElementById('custom-form'),msg=document.getElementById('form-msg'),fb=document.getElementById('fallback'),btn=document.getElementById('send');
 function g(id){return (document.getElementById(id).value||'').trim();}
 function checked(n){return Array.prototype.map.call(document.querySelectorAll('input[name='+n+']:checked'),function(e){return e.value;}).join(', ');}
+function submitWebInquiry(endpoint,payload,onSuccess,onFallback){
+  if(!endpoint){onFallback('The web form isn\'t available right now.');return;}
+  fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+    .then(function(res){if(!res.ok)throw new Error('HTTP '+res.status);return res.json();})
+    .then(function(data){if(data&&data.ok){onSuccess();}else{onFallback((data&&data.error)||'Could not send right now.');}})
+    .catch(function(){onFallback('Could not reach the form right now.');});
+}
 function missingList(){
 var need=[['biz','business name'],['name','your name'],['email','contact email'],['type','type of business'],['want','what you want automated'],['steps','how it is done today'],['freq','how often it happens'],['done','what "done" looks like'],['google','whether you have a Google account']];
 var m=need.filter(function(p){return !g(p[0]);}).map(function(p){return p[1];});
@@ -184,25 +191,43 @@ return [SUBJECT,'',
 '','Google account to run it in: '+g('google'),
 'Sample files link: '+(g('files')||'(none)'),'Screen recording link: '+(g('video')||'(none)'),
 '','Consent: I agree that Nocturnal Workflows, including the AI assistant it uses, may use this only to reply, scope, build and support my workflow (privacy note: https://nocturnalworkflows.com/privacy.html). I am not sending passwords, API keys, 2-step codes, bank or card numbers, or my customers\' personal or sensitive details.'].join('\n');}
-function showFallback(){
+function showFallback(reason){
 var body=plain();
 document.getElementById('fallback-text').value=body;
 document.getElementById('mailto-link').href='mailto:'+TO+'?subject='+encodeURIComponent(SUBJECT)+'&body='+encodeURIComponent(body.length>1800?body.slice(0,1800)+'\n[...see the full text pasted below]':body);
-fb.style.display='block';}
+fb.style.display='block';
+msg.className='small err';
+msg.textContent=reason+' Use the email button or copy the text below to send it to '+TO+'.';}
 function badLink(id){var v=g(id);return v&&!/^https:\/\//i.test(v);}
 f.addEventListener('submit',function(e){
 e.preventDefault();
 fb.style.display='none';msg.className='small';
 var m=missingList();
 if(m.length){msg.className='small err';msg.textContent='Please fill in: '+m.join(', ')+'.';return;}
+if(!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(g('email'))){msg.className='small err';msg.textContent='Please enter a valid email address.';return;}
 if(badLink('files')||badLink('video')){msg.className='small err';msg.textContent='Links must start with https://. Or leave them blank.';return;}
-if(document.querySelector('input[name=_honey]').value){return;}
-if(MODE==='mailto'){
-showFallback();
-var link=document.getElementById('mailto-link');
-msg.textContent='Opening your email app. If nothing opens, use the button below, or copy the text below into an email to '+TO+' with the subject "'+SUBJECT+'".';
-window.location.href=link.href;
-return;}
+var hp=(document.querySelector('input[name=website_url]').value||'').trim();
+if(hp){showFallback('The web form couldn\'t send right now.');return;}
+btn.disabled=true;msg.textContent='Sending...';
+submitWebInquiry(ENDPOINT,{
+  form_type:'custom',
+  source_page:window.location.pathname||'/custom.html',
+  name:g('name'),
+  business:g('biz'),
+  email:g('email'),
+  topic:'Custom workflow',
+  details:plain(),
+  consent:'yes',
+  website_url:hp
+},function(){
+  btn.disabled=false;
+  msg.className='small ok';
+  msg.textContent='Request sent. We\'ll review it and reply to '+g('email')+' within 2 business days.';
+  f.reset();
+},function(reason){
+  btn.disabled=false;
+  showFallback(reason);
+});
 });
 })();
 </script>
