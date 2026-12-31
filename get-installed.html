@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get it installed | Nocturnal Workflows</title>
-<meta name="description" content="Send us a few details and we'll set up the Invoice Reminders + Quote Follow-Up or Change-Order Drafter kit for your business. $149 for one kit, $249 for any two. You pay only after the test run works.">
+<meta name="description" content="Send us a few details and we'll set up the Invoice Reminders + Quote Follow-Up or Change-Order Drafter kit for your business. $149 for one workflow or $249 for two, paid only after the test run works.">
 <style>
 :root{--navy:#0d1b2e;--panel:#13263f;--teal:#2ad19b;--text:#e8eef6;--muted:#aab9cd}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--navy);color:var(--text);line-height:1.6}
@@ -81,10 +81,10 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 
 <h2>Price</h2>
 <div class="price">
-<div><b>$149</b>One kit installed</div>
-<div><b>$249</b>Any two kits installed</div>
+<div><b>$149</b>for one workflow</div>
+<div><b>$249</b>for two</div>
 </div>
-<p class="small" style="margin-top:12px"><b>Payment:</b> we send an invoice after you accept the scope. It's due only once the test run works. If we can't finish the install, you owe nothing. Online checkout isn't set up yet, so payment details come with the invoice. Prices are in US dollars. If sales tax applies where you are, it will be shown on your invoice.</p>
+<p class="small" style="margin-top:12px"><b>Payment:</b> $149 for one workflow or $249 for two, paid only after the test run works. We send an invoice after you accept the scope. It's due only once the test run works. If we can't finish the install, you owe nothing. Online checkout isn't set up yet, so payment details come with the invoice. Prices are in US dollars. If sales tax applies where you are, it will be shown on your invoice.</p>
 
 <h2>How it works</h2>
 <ol class="steps">
@@ -120,8 +120,8 @@ legend{font-weight:600;font-size:15px;padding:0 6px}
 <div><label for="email">Contact email</label><input type="email" id="email" required autocomplete="email"></div>
 <div><label for="gmail">Gmail or Google account the kit will run under <span class="opt">(if different)</span></label><input type="email" id="gmail"></div>
 <fieldset><legend>Which kit(s)?</legend>
-<label class="check"><input type="checkbox" name="kit" value="Invoice Reminders + Quote Follow-Up"> Invoice Reminders + Quote Follow-Up</label>
-<label class="check"><input type="checkbox" name="kit" value="Change-Order Drafter"> Change-Order Drafter</label>
+<label class="check"><input type="checkbox" name="workflow" value="Invoice Reminders + Quote Follow-Up"> Invoice Reminders + Quote Follow-Up</label>
+<label class="check"><input type="checkbox" name="workflow" value="Change-Order Drafter"> Change-Order Drafter</label>
 </fieldset>
 <fieldset><legend>Tools you use today</legend>
 <label class="check"><input type="checkbox" name="tool" value="Gmail"> Gmail</label>
@@ -163,6 +163,7 @@ var ENDPOINT='https://script.google.com/macros/s/AKfycbzopi2uIes2mvsrnDvlT16VNpt
 var TO='hello@nocturnalworkflows.com',SUBJECT='Install request';
 var f=document.getElementById('intake-form'),msg=document.getElementById('form-msg'),fb=document.getElementById('fallback'),btn=document.getElementById('send');
 function vals(n){return Array.prototype.map.call(document.querySelectorAll('input[name='+n+']:checked'),function(e){return e.value;}).join(', ')||'(none selected)';}
+function selectedKits(){var current=vals('workflow');return current!=='(none selected)'?current:vals('kit');}
 function v(id){return (document.getElementById(id).value||'').trim()||'(blank)';}
 function g(id){return (document.getElementById(id).value||'').trim();}
 function submitWebInquiry(endpoint,payload,onSuccess,onFallback){
@@ -176,7 +177,7 @@ function plain(){
 return [SUBJECT,'',
 'Business name: '+v('biz'),'Name: '+v('name'),'Trade: '+v('trade')+(g('trade-other')?' ('+g('trade-other')+')':''),
 'Contact email: '+v('email'),'Google account for the workflow: '+v('gmail'),
-'Workflow(s): '+vals('kit'),'Tools used today: '+vals('tool'),'More about how I quote and invoice: '+v('tools-other'),
+'Workflow(s): '+selectedKits(),'Tools used today: '+vals('tool'),'More about how I quote and invoice: '+v('tools-other'),
 'Invoice/quote examples: '+v('examples'),'Brand details: '+v('brand'),'Business mailing address: '+v('addr'),'How customers pay me: '+v('pay'),
 '','Consent: I agree that Nocturnal Workflows, including the AI assistant it uses, may use this only to reply, scope, build and, for 30 days after handoff, fix it if something set up stops working the way we tested it (new features and changes aren\'t included) (privacy note: https://nocturnalworkflows.com/privacy.html). I am not sending Google passwords or login details, 2-step codes, bank or card numbers, or my customers\' personal details.'].join('\n');
 }
@@ -193,9 +194,9 @@ e.preventDefault();
 fb.style.display='none';msg.className='small';
 var missing=[];
 ['biz','name','trade','email'].forEach(function(id){if(!g(id))missing.push(id);});
-if(!document.querySelector('input[name=kit]:checked'))missing.push('workflow');
+if(!document.querySelector('input[name=workflow]:checked, input[name=kit]:checked'))missing.push('kit');
 if(!document.getElementById('consent').checked)missing.push('consent');
-if(missing.length){msg.className='small err';msg.textContent='Please fill in: business name, your name, trade, contact email, at least one workflow, and tick the consent box.';return;}
+if(missing.length){msg.className='small err';msg.textContent='Please fill in: business name, your name, trade, contact email, at least one kit, and tick the consent box.';return;}
 if(!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(g('email'))){msg.className='small err';msg.textContent='Please enter a valid email address.';return;}
 var hp=(document.querySelector('input[name=website_url]').value||'').trim();
 if(hp){showFallback('The web form couldn\'t send right now.');return;}
@@ -206,7 +207,7 @@ submitWebInquiry(ENDPOINT,{
   name:g('name'),
   business:g('biz'),
   email:g('email'),
-  topic:vals('kit'),
+  topic:selectedKits(),
   details:plain(),
   consent:'yes',
   website_url:hp
